@@ -62,8 +62,14 @@ export default function Home() {
             <h1 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-extrabold text-white tracking-tighter leading-tight mb-4 drop-shadow-lg">
               IEM-ICDC <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-purple-200 drop-shadow-md">2027</span>
             </h1>
-            <p className="text-lg md:text-xl lg:text-2xl text-purple-100 max-w-3xl leading-relaxed font-light mt-4">
+            <p className="text-lg md:text-xl lg:text-2xl text-purple-100 max-w-3xl leading-relaxed font-light mt-4 text-center">
               <span className="font-semibold text-white">5th International Conference</span> on Computational Intelligence, Data Science and Cloud Computing
+            </p>
+            
+            <p className="text-sm md:text-base text-purple-200/90 max-w-3xl text-center mt-6 font-medium uppercase tracking-widest leading-relaxed">
+              Organized by<br/>
+              <span className="text-white font-bold">Department of Information Technology & Department of Computer Science & Engineering</span><br/>
+              Institute of Engineering & Management, Kolkata, India
             </p>
 
             {/* Professional Date & Location Highlight */}
