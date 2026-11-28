@@ -3,7 +3,6 @@ import localFont from "next/font/local";
 import { Lato } from "next/font/google";
 import "./globals.css";
 import { Footer } from "@/components/Footer";
-import StructuredData from "@/components/StructuredData";
 import Header from "@/components/Header";
 
 const geistSans = localFont({
@@ -16,6 +15,14 @@ const geistMono = localFont({
   variable: "--font-geist-mono",
   weight: "100 900",
 });
+
+const shareImage = {
+  url: "/images/iem-icdc-2027-preview.jpg",
+  width: 640,
+  height: 640,
+  alt: "IEM-ICDC 2027 Logo",
+  type: "image/jpeg",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.iemicdc.org'),
@@ -71,30 +78,15 @@ export const metadata: Metadata = {
     siteName: "IEM-ICDC 2027",
     title: "IEM-ICDC 2027 - International Conference on Computational Intelligence, Data Science and Cloud Computing",
     description: "Join IEM-ICDC 2027 - International Conference on Computational Intelligence, Data Science and Cloud Computing, March 17-19, 2027 in Kolkata. Bringing together researchers, industry experts, and innovators from around the world.",
-    images: [
-      {
-        url: "/images/iem.jpeg",
-        width: 1200,
-        height: 630,
-        alt: "IEM-ICDC 2027 Conference",
-        type: "image/jpeg",
-      },
-      {
-        url: "/images/logo3.png",
-        width: 800,
-        height: 600,
-        alt: "IEM-ICDC 2027 Logo",
-        type: "image/png",
-      }
-    ],
+    images: [shareImage],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     site: "@iemkolkata",
     creator: "@iemkolkata",
     title: "IEM-ICDC 2027 - International Conference on Computational Intelligence, Data Science and Cloud Computing",
     description: "Join IEM-ICDC 2027 - International Conference on Computational Intelligence, Data Science and Cloud Computing, March 17-19, 2027 in Kolkata.",
-    images: ["/images/iem.jpeg"],
+    images: [shareImage],
   },
   verification: {
     google: "google-site-verification-code-here", // Replace with actual verification code
@@ -131,7 +123,6 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased ${itim.className}`}
       >
-        <StructuredData />
         <Header />
         <div className="mt-16">
           {children}

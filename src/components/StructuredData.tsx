@@ -1,30 +1,20 @@
-import Script from 'next/script'
-
 export default function StructuredData() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Event",
-    "name": "IEM-ICDC 2026: International Conference on Computational Intelligence, Data Science and Cloud Computing",
-    "description": "International Conference on Computational Intelligence, Data Science and Cloud Computing organized by Institute of Engineering & Management, Kolkata",
-    "startDate": "2026-03-16T09:00:00+05:30",
-    "endDate": "2026-03-18T17:00:00+05:30",
-    "eventStatus": "https://schema.org/EventPostponed",
-    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "name": "IEM-ICDC 2027: 5th International Conference on Computational Intelligence, Data Science and Cloud Computing",
+    "description": "International Conference on Computational Intelligence, Data Science and Cloud Computing organized by the Institute of Engineering & Management in Kolkata, India.",
+    "startDate": "2027-03-17",
+    "endDate": "2027-03-19",
+    "eventStatus": "https://schema.org/EventScheduled",
     "location": {
       "@type": "Place",
-      "name": "Institute of Engineering & Management, Kolkata",
+      "name": "Kolkata, India",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Salt Lake Electronics Complex, Sector V",
         "addressLocality": "Kolkata",
         "addressRegion": "West Bengal",
-        "postalCode": "700091",
         "addressCountry": "IN"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": "22.5726",
-        "longitude": "88.3639"
       }
     },
     "organizer": {
@@ -38,16 +28,6 @@ export default function StructuredData() {
         "contactType": "Conference Registration",
         "email": "icdc@iem.edu.in"
       }
-    },
-    "offers": {
-      "@type": "Offer",
-      "name": "Conference Registration",
-      "url": "https://www.iemicdc.org/registrations",
-      "price": "0",
-      "priceCurrency": "INR",
-      "validFrom": "2025-01-01T00:00:00+05:30",
-      "validThrough": "2026-03-15T23:59:59+05:30",
-      "availability": "https://schema.org/InStock"
     },
     "about": [
       {
@@ -80,8 +60,7 @@ export default function StructuredData() {
       "@id": "https://www.iemicdc.org"
     },
     "image": [
-      "https://www.iemicdc.org/images/iem.jpeg",
-      "https://www.iemicdc.org/images/logo3.png",
+      "https://www.iemicdc.org/images/iem-icdc-2027-preview.jpg",
       "https://www.iemicdc.org/images/venue.jpg"
     ],
     "url": "https://www.iemicdc.org",
@@ -126,40 +105,32 @@ export default function StructuredData() {
   const websiteData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "IEM-ICDC 2026",
-    "alternateName": "International Conference on Computational Intelligence, Data Science and Cloud Computing",
-    "url": "https://www.iemicdc.org",
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://www.iemicdc.org/search?q={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    }
+    "name": "IEM-ICDC 2027",
+    "alternateName": "IEM-ICDC",
+    "url": "https://www.iemicdc.org/"
   }
 
   return (
     <>
-      <Script
+      <script
         id="event-structured-data"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
+          __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
         }}
       />
-      <Script
+      <script
         id="organization-structured-data"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(organizationData),
+          __html: JSON.stringify(organizationData).replace(/</g, "\\u003c"),
         }}
       />
-      <Script
+      <script
         id="website-structured-data"
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(websiteData),
+          __html: JSON.stringify(websiteData).replace(/</g, "\\u003c"),
         }}
       />
     </>

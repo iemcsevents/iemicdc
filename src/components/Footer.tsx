@@ -15,7 +15,7 @@ export const Footer = () => {
                 src="/images/logo.png"
                 width={60}
                 height={60}
-                alt="IEM-ICDC 2026 Logo"
+                alt="IEM-ICDC 2027 Logo"
                 className="object-contain"
               />
               <div>

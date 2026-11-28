@@ -1,5 +1,6 @@
 "use client";
 import { Container } from "@/components/Container";
+import StructuredData from "@/components/StructuredData";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,6 +25,7 @@ export default function Home() {
 
   return (
     <Container className="flex flex-col items-center justify-start gap-16 pb-16 min-h-screen fade-in max-w-full overflow-hidden">
+      <StructuredData />
 
       <style>{`
         @keyframes marquee {
