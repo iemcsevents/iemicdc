@@ -67,6 +67,8 @@ export default function PapersPage() {
             <a
               key={title}
               href={href}
+              target="_blank"
+              rel="noopener noreferrer"
               className="flex items-center gap-3 rounded-2xl border border-purple-100 bg-white p-5 font-semibold text-purple-800 shadow-sm transition-colors hover:bg-purple-50"
             >
               <Icon size={20} className="shrink-0" aria-hidden="true" />
