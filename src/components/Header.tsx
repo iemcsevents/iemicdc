@@ -102,53 +102,44 @@ const Header = () => {
 
   return (
     <div className="flex justify-center w-full relative z-50">
-      <header className={`fixed transition-all duration-500 w-full max-w-7xl px-4 md:px-6 ${sticky ? "top-4" : "top-6 md:top-8"
+      <header className={`fixed transition-all duration-500 w-full max-w-7xl px-2 sm:px-4 md:px-6 ${sticky ? "top-4" : "top-6 md:top-8"
         }`}>
-        <div className={`w-full flex items-center justify-between transition-all duration-500 px-4 py-2 ${sticky
+        <div className={`w-full flex items-center justify-between transition-all duration-500 px-2 py-2 sm:px-4 ${sticky
             ? "bg-white/80 backdrop-blur-xl shadow-lg shadow-purple-500/10 border border-white/50 rounded-full"
             : "bg-white/95 backdrop-blur-md shadow-2xl shadow-purple-900/10 border border-purple-100 rounded-[2.5rem]"
           }`}>
           {/* Left: Logos */}
-          <div className="flex items-center gap-3 md:gap-5">
-            <Link href="/" className="flex items-center">
-              <div className="relative w-12 h-12 md:w-14 md:h-14 bg-white rounded-full flex items-center justify-center overflow-hidden shadow-inner border border-gray-100 transition-transform hover:scale-105">
+          <div className="flex min-w-0 items-center gap-2 sm:shrink-0 sm:gap-3">
+            <Link href="/" className="flex shrink-0 items-center">
+              <div className="relative size-[3.25rem] sm:size-16 bg-white rounded-full flex items-center justify-center overflow-hidden shadow-inner border border-gray-100 transition-transform hover:scale-105">
                 <Image
                   src="/images/logo.png"
                   alt="IEM-ICDC 2027 Logo"
                   fill
                   priority
-                  className="object-contain p-1.5"
+                  sizes="(min-width: 640px) 64px, 52px"
+                  className="object-contain p-1"
                 />
               </div>
             </Link>
-
-
-          </div>
-
-          {/* Mobile Toggle Button */}
-          <div className="lg:hidden flex items-center">
-            <button
-              onClick={navbarToggleHandler}
-              className="p-2 rounded-full bg-purple-50 text-purple-600 hover:bg-purple-100 transition-colors focus:outline-none"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                {navbarOpen ? (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                ) : (
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                )}
-              </svg>
-            </button>
+            <Image
+              src="/images/sp.png"
+              alt="Springer"
+              width={2400}
+              height={663}
+              priority
+              className="h-auto w-[5.25rem] min-w-0 object-contain sm:w-28"
+            />
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav className="hidden xl:flex items-center">
             <ul ref={menuRef} className="flex items-center gap-1">
               {menuData.map((menuItem, index) => (
                 <li key={index} className="relative group">
                   {menuItem.submenu ? (
                     <>
-                      <button className="flex items-center gap-1.5 py-2 px-3 lg:px-4 text-[0.95rem] font-semibold text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-full transition-all">
+                      <button className="flex items-center gap-1.5 whitespace-nowrap py-2 px-2.5 text-[0.95rem] font-semibold text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-full transition-all">
                         {menuItem.title}
                         <svg className="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7"></path>
@@ -185,14 +176,14 @@ const Header = () => {
                       href={menuItem.path ?? "#"}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block py-2 px-3 lg:px-4 text-[0.95rem] font-semibold text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-full transition-all"
+                      className="block whitespace-nowrap py-2 px-2.5 text-[0.95rem] font-semibold text-gray-700 hover:text-purple-600 hover:bg-purple-50 rounded-full transition-all"
                     >
                       {menuItem.title}
                     </a>
                   ) : (
                     <Link
                       href={menuItem.path ?? "#"}
-                      className={`block py-2 px-3 lg:px-4 text-[0.95rem] font-semibold rounded-full transition-all ${pathname === menuItem.path
+                      className={`block whitespace-nowrap py-2 px-2.5 text-[0.95rem] font-semibold rounded-full transition-all ${pathname === menuItem.path
                           ? "text-purple-600 bg-purple-50"
                           : "text-gray-700 hover:text-purple-600 hover:bg-purple-50"
                         }`}
@@ -205,19 +196,39 @@ const Header = () => {
             </ul>
           </nav>
 
-          {/* Right Sponsor Logos */}
-          <div className="hidden lg:flex items-center gap-2 border-l border-gray-200 pl-4">
-            <div className="relative w-10 h-10 bg-white rounded-full shadow-sm border border-gray-100 flex items-center justify-center p-1 overflow-hidden">
-              <Image src="/images/iem-logo.png" alt="IEM Logo" fill className="object-contain p-1" />
+          {/* Institute logos and mobile menu */}
+          <div className="flex shrink-0 items-center gap-2 sm:gap-4 xl:border-l xl:border-gray-200 xl:pl-4">
+            <div className="flex items-center gap-1 sm:gap-2">
+              {[
+                { src: "/images/iem-logo.png", alt: "IEM Logo" },
+                { src: "/images/uem-logo.png", alt: "UEM Logo" },
+              ].map(({ src, alt }) => (
+                <div key={src} className="relative size-11 overflow-hidden rounded-full border border-gray-100 bg-white shadow-sm sm:size-12">
+                  <Image src={src} alt={alt} fill sizes="(min-width: 640px) 48px, 44px" className="object-contain p-0.5" />
+                </div>
+              ))}
             </div>
-            <div className="relative w-10 h-10 bg-white rounded-full shadow-sm border border-gray-100 flex items-center justify-center p-1 overflow-hidden">
-              <Image src="/images/uem-logo.png" alt="UEM Logo" fill className="object-contain p-1" />
-            </div>
+            <button
+              type="button"
+              onClick={navbarToggleHandler}
+              aria-label={navbarOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={navbarOpen}
+              aria-controls="mobile-navigation"
+              className="rounded-full bg-purple-50 p-2 text-purple-600 transition-colors hover:bg-purple-100 xl:hidden"
+            >
+              <svg aria-hidden="true" className="size-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {navbarOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
           </div>
         </div>
 
         {/* Mobile Navigation Dropdown */}
-        <div className={`absolute top-full left-4 right-4 mt-4 bg-white/95 backdrop-blur-xl shadow-2xl border border-gray-100 rounded-3xl overflow-hidden transition-all duration-300 transform origin-top lg:hidden ${navbarOpen ? "scale-y-100 opacity-100 visible" : "scale-y-0 opacity-0 invisible"
+        <div id="mobile-navigation" className={`absolute top-full left-4 right-4 mt-4 bg-white/95 backdrop-blur-xl shadow-2xl border border-gray-100 rounded-3xl overflow-hidden transition-all duration-300 transform origin-top xl:hidden ${navbarOpen ? "scale-y-100 opacity-100 visible" : "scale-y-0 opacity-0 invisible"
           }`}>
           <div className="p-4 flex flex-col gap-1 max-h-[70vh] overflow-y-auto">
             {menuData.map((menuItem, index) => (
@@ -277,16 +288,6 @@ const Header = () => {
                 )}
               </div>
             ))}
-
-            {/* Mobile Bottom Logos */}
-            <div className="flex items-center justify-center gap-4 mt-6 pt-6 border-t border-gray-100">
-              <div className="relative w-12 h-12 bg-white rounded-full shadow-sm border border-gray-100 flex items-center justify-center overflow-hidden">
-                <Image src="/images/iem-logo.png" alt="IEM" fill className="object-contain p-1.5" />
-              </div>
-              <div className="relative w-12 h-12 bg-white rounded-full shadow-sm border border-gray-100 flex items-center justify-center overflow-hidden">
-                <Image src="/images/uem-logo.png" alt="UEM" fill className="object-contain p-1.5" />
-              </div>
-            </div>
           </div>
         </div>
       </header>

@@ -1,5 +1,6 @@
 import React from "react";
 import { Container } from "@/components/Container";
+import PublicationDetails from "@/components/PublicationDetails";
 import { BookOpen, Calendar, Edit3, CheckCircle, ExternalLink, FileText, Award } from "lucide-react";
 import ResearchTracks from "./ResearchTracks";
 
@@ -7,6 +8,24 @@ export const metadata = {
   title: "Call for Papers | IEM-ICDC 2027",
   description: "Submit your research papers to IEM-ICDC 2027. We invite high-quality, original submissions in Computational Intelligence, Data Science, and Cloud Computing.",
 };
+
+const springerResources = [
+  {
+    title: "Springer Author Guidelines",
+    href: "https://www.springernature.com/gb/authors/publish-a-book/step-by-step-conference-proceedings#information-for-authors",
+    icon: BookOpen,
+  },
+  {
+    title: "Download Springer LaTeX Template",
+    href: "https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/26361882/data/v8",
+    icon: FileText,
+  },
+  {
+    title: "Download Springer Word Template",
+    href: "https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/27841328/data/v1",
+    icon: FileText,
+  },
+];
 
 export default function PapersPage() {
   return (
@@ -28,10 +47,6 @@ export default function PapersPage() {
             Join us at IEM-ICDC 2027. We invite high-quality, original submissions bridging the gap between theoretical research and practical solutions.
           </p>
 
-          <p className="text-lg md:text-xl text-white max-w-2xl mx-auto font-medium mb-12">
-            Conference Proceedings will be published in SCOPUS indexed Springer book series <br/><span className="text-sm font-normal text-purple-200">(Approval Awaited)</span>
-          </p>
-          
           <a 
             href="https://easychair.org/conferences/?conf=iemicdc2027" 
             target="_blank" 
@@ -47,12 +62,26 @@ export default function PapersPage() {
       </div>
 
       <Container className="relative z-10 py-20">
+        <div className="mb-8 grid gap-4 md:grid-cols-3">
+          {springerResources.map(({ title, href, icon: Icon }) => (
+            <a
+              key={title}
+              href={href}
+              className="flex items-center gap-3 rounded-2xl border border-purple-100 bg-white p-5 font-semibold text-purple-800 shadow-sm transition-colors hover:bg-purple-50"
+            >
+              <Icon size={20} className="shrink-0" aria-hidden="true" />
+              {title}
+            </a>
+          ))}
+        </div>
+
+        <PublicationDetails />
 
         {/* Requirements & Dates Bento Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-24">
           
           {/* Submission Guidelines (Spans 7 cols) */}
-          <div className="lg:col-span-7 p-10 rounded-[2.5rem] bg-white border border-gray-100 shadow-xl relative overflow-hidden hover:shadow-2xl transition-shadow">
+          <div id="guidelines" className="scroll-mt-32 lg:col-span-7 p-10 rounded-[2.5rem] bg-white border border-gray-100 shadow-xl relative overflow-hidden hover:shadow-2xl transition-shadow">
             <div className="absolute top-0 right-0 w-64 h-64 bg-purple-50 rounded-full blur-[80px]" />
             <h2 className="text-3xl font-bold text-gray-900 mb-8 flex items-center gap-4 relative z-10">
               <BookOpen className="text-purple-600" /> Submission Guidelines
@@ -85,7 +114,7 @@ export default function PapersPage() {
               </h2>
               <div className="space-y-6 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-indigo-300 before:via-purple-200 before:to-transparent">
                 {[
-                  { event: "Paper Submission", date: "Dec 10, 2026", active: true },
+                  { event: "Paper Submission", date: "Dec 31, 2026", active: true },
                   { event: "Acceptance Notification", date: "Feb 04, 2027", active: false },
                   { event: "Registration Deadline", date: "Feb 10, 2027", active: false },
                   { event: "Camera-Ready Paper", date: "Feb 20, 2027", active: false },

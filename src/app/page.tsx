@@ -290,7 +290,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl mt-8">
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:border-purple-400/50 transition-colors text-left flex flex-col justify-center">
                 <h3 className="text-purple-300 font-semibold text-lg md:text-xl">Full Paper Submission</h3>
-                <p className="text-white text-2xl md:text-3xl font-bold mt-2">December 10, 2026</p>
+                <p className="text-white text-2xl md:text-3xl font-bold mt-2">December 31, 2026</p>
               </div>
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:border-purple-400/50 transition-colors text-left flex flex-col justify-center">
                 <h3 className="text-purple-300 font-semibold text-lg md:text-xl">Acceptance Notification</h3>

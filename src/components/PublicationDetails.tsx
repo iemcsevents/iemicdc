@@ -1,33 +1,29 @@
-import Image from 'next/image';
-import React from 'react';
+import Image from "next/image";
 
 const PublicationDetails = () => {
   return (
-    <div className="flex items-center justify-center w-[80%]">
-      <div className="bg-red-50 w-full p-8 rounded-lg shadow-md text-center">
-        <h1 className="text-xl font-semibold text-teal-800 mb-6">
-          PUBLICATION & INDEXING DETAILS:
-        </h1>
-        <p className="text-lg text-teal-900 mb-4">
-          The conference proceedings will be published in Springer Book series
-          <strong>{" "}&quot;Lecture Notes in Networks and Systems&quot;</strong>
-        </p>
-        <div className="flex justify-center items-center mb-6">
-          <Image
-            src='/images/sp.png'
-            width={300}
-            height={100}
-            alt='logo'
-          />
-        </div>
-        <p className="text-teal-900 text-sm">
-          Indexing: <strong>SCOPUS, INSPEC, WTI Frankfurt eG, zbMATH, SCImago</strong>  
-          <br />
-          {/* All books published in the series are submitted for consideration in {" "}
-          <strong>Web of Science.</strong> */}
-        </p>
-      </div>
-    </div>
+    <section aria-labelledby="publication-heading" className="mb-8 rounded-3xl border border-purple-100 bg-purple-50 p-6 text-center sm:p-10">
+      <h2 id="publication-heading" className="mb-4 text-2xl font-bold text-gray-900 sm:text-3xl">
+        Publication &amp; Indexing Details
+      </h2>
+      <p className="text-lg text-gray-700">
+        The IEM-ICDC 2027 proceedings will be published in Springer&apos;s{" "}
+        <a href="https://link.springer.com/series/15179" className="font-semibold text-purple-800 underline underline-offset-4">
+          Lecture Notes in Networks and Systems
+        </a>{" "}
+        series.
+      </p>
+      <Image
+        src="/images/sp.png"
+        width={2400}
+        height={663}
+        alt="Springer"
+        className="mx-auto my-6 h-auto w-56 max-w-full"
+      />
+      <p className="text-gray-700">
+        Springer lists the series in Scopus, INSPEC, WTI Frankfurt eG, zbMATH, and SCImago.
+      </p>
+    </section>
   );
 };
 

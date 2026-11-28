@@ -111,7 +111,7 @@ export const Footer = () => {
               <div className="space-y-3 text-sm">
                 <div>
                   <p className="text-gray-300">Full paper submission:</p>
-                  <p className="text-purple-400 font-semibold">December 10, 2026</p>
+                  <p className="text-purple-400 font-semibold">December 31, 2026</p>
                 </div>
                 <div>
                   <p className="text-gray-300">Acceptance notification:</p>
@@ -138,7 +138,7 @@ export const Footer = () => {
             </p>
             <div className="flex items-center space-x-2 text-sm text-gray-400">
               <span>Designed and Developed by</span>
-              <Link href="https://linkedin.com/in/debanurag" target="_blank" className="text-purple-400 hover:text-purple-300 transition-colors">
+              <Link href="https://linkedin.com/in/theanuragdeb" target="_blank" className="text-purple-400 hover:text-purple-300 transition-colors">
                 Anurag Deb
               </Link>
               <span>and</span>
