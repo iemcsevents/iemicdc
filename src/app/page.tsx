@@ -5,10 +5,11 @@ import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import Image from "next/image";
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { ArrowRight, Bot, Cloud, ShieldCheck, Network, Calendar, MapPin, X } from "lucide-react";
 
 function DeadlineNotice() {
+  const reduceMotion = useReducedMotion();
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -17,32 +18,53 @@ function DeadlineNotice() {
     return () => window.clearTimeout(timer);
   }, [visible]);
 
-  if (!visible) return null;
-
   return (
-    <aside
-      aria-label="Submission update"
-      className="fixed top-28 inset-x-4 z-40 mx-auto flex max-w-sm items-start rounded-2xl border border-purple-200 bg-white text-sm text-purple-950 shadow-xl sm:top-32 sm:left-auto sm:right-6"
-    >
-      <Link
-        href="/papers#dates"
-        className="group flex flex-1 flex-col gap-1 rounded-xl py-3 pl-4 focus-visible:outline-purple-700"
-      >
-        <strong>Paper submission deadline extended</strong>
-        <span>January 10, 2027 (hard deadline)</span>
-        <span className="inline-flex items-center gap-1 font-semibold text-purple-800 group-hover:underline">
-          View updated timeline <ArrowRight size={16} aria-hidden="true" />
-        </span>
-      </Link>
-      <button
-        type="button"
-        aria-label="Dismiss deadline announcement"
-        onClick={() => setVisible(false)}
-        className="flex size-11 shrink-0 items-center justify-center rounded-full text-purple-800 hover:bg-purple-50 focus-visible:outline-purple-700"
-      >
-        <X size={18} aria-hidden="true" />
-      </button>
-    </aside>
+    <AnimatePresence>
+      {visible && (
+        <motion.aside
+          key="deadline"
+          aria-label="Submission update"
+          initial={{ opacity: 0, y: reduceMotion ? 0 : -16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: reduceMotion ? 0.12 : 0.36, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0, y: reduceMotion ? 0 : -10, transition: { duration: 0.2 } }}
+          className="fixed top-28 inset-x-4 z-40 mx-auto flex max-w-sm items-start rounded-2xl border border-purple-200 bg-white text-sm text-purple-950 shadow-xl sm:top-32 sm:left-auto sm:right-6"
+        >
+          <Link
+            href="/papers#dates"
+            className="group flex flex-1 flex-col gap-1 rounded-xl py-3 pl-4 focus-visible:outline-purple-700"
+          >
+            <span className="flex items-center gap-2">
+              <span className="relative shrink-0 overflow-hidden rounded-md bg-amber-300 px-1.5 py-0.5 text-[10px] font-extrabold tracking-wider text-purple-950">
+                NEW
+                {!reduceMotion && (
+                  <motion.span
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/80 to-transparent"
+                    initial={{ x: "-100%" }}
+                    animate={{ x: "100%" }}
+                    transition={{ delay: 0.5, duration: 0.65, repeat: 2, repeatDelay: 1 }}
+                  />
+                )}
+              </span>
+              <strong>Paper submission deadline extended</strong>
+            </span>
+            <span>January 10, 2027 (hard deadline)</span>
+            <span className="inline-flex items-center gap-1 font-semibold text-purple-800 group-hover:underline">
+              View updated timeline <ArrowRight size={16} aria-hidden="true" />
+            </span>
+          </Link>
+          <button
+            type="button"
+            aria-label="Dismiss deadline announcement"
+            onClick={() => setVisible(false)}
+            className="flex size-11 shrink-0 items-center justify-center rounded-full text-purple-800 hover:bg-purple-50 focus-visible:outline-purple-700"
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        </motion.aside>
+      )}
+    </AnimatePresence>
   );
 }
 
