@@ -14,7 +14,7 @@ function DeadlineNotice() {
 
   useEffect(() => {
     if (!visible) return;
-    const timer = window.setTimeout(() => setVisible(false), 5000);
+    const timer = window.setTimeout(() => setVisible(false), 10000);
     return () => window.clearTimeout(timer);
   }, [visible]);
 
