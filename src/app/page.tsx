@@ -6,7 +6,45 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Bot, Cloud, ShieldCheck, Network, Calendar, MapPin } from "lucide-react";
+import { ArrowRight, Bot, Cloud, ShieldCheck, Network, Calendar, MapPin, X } from "lucide-react";
+
+function DeadlineNotice() {
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    if (!visible) return;
+    const timer = window.setTimeout(() => setVisible(false), 5000);
+    return () => window.clearTimeout(timer);
+  }, [visible]);
+
+  if (!visible) return null;
+
+  return (
+    <aside
+      aria-label="Submission update"
+      className="fixed top-28 inset-x-4 z-40 mx-auto flex max-w-sm items-start rounded-2xl border border-purple-200 bg-white text-sm text-purple-950 shadow-xl sm:top-32 sm:left-auto sm:right-6"
+    >
+      <Link
+        href="/papers#dates"
+        className="group flex flex-1 flex-col gap-1 rounded-xl py-3 pl-4 focus-visible:outline-purple-700"
+      >
+        <strong>Paper submission deadline extended</strong>
+        <span>January 10, 2027 (hard deadline)</span>
+        <span className="inline-flex items-center gap-1 font-semibold text-purple-800 group-hover:underline">
+          View updated timeline <ArrowRight size={16} aria-hidden="true" />
+        </span>
+      </Link>
+      <button
+        type="button"
+        aria-label="Dismiss deadline announcement"
+        onClick={() => setVisible(false)}
+        className="flex size-11 shrink-0 items-center justify-center rounded-full text-purple-800 hover:bg-purple-50 focus-visible:outline-purple-700"
+      >
+        <X size={18} aria-hidden="true" />
+      </button>
+    </aside>
+  );
+}
 
 export default function Home() {
   useScrollAnimation();
@@ -41,17 +79,8 @@ export default function Home() {
       `}</style>
 
       {/* Modern Hero Section */}
-      <div className="w-full max-w-7xl mt-32 mb-6 px-4 flex flex-col gap-8">
-        <Link
-          href="/papers#dates"
-          className="group flex flex-col items-center justify-center gap-2 rounded-2xl border border-purple-200 bg-purple-50 px-4 py-4 text-center text-sm text-purple-950 transition-colors hover:bg-purple-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-700 md:flex-row md:gap-4 md:text-base"
-        >
-          <strong>Paper submission deadline extended</strong>
-          <span>January 10, 2027 (hard deadline)</span>
-          <span className="inline-flex items-center gap-1 font-semibold text-purple-800 group-hover:underline">
-            View updated timeline <ArrowRight size={16} aria-hidden="true" />
-          </span>
-        </Link>
+      <DeadlineNotice />
+      <div className="w-full max-w-7xl mt-24 mb-6 px-4 flex flex-col gap-8">
         {/* Main Title Box (Full Width Rectangle) */}
         <div className="w-full flex flex-col items-center justify-center text-center bg-gradient-to-br from-purple-900 via-purple-800 to-black rounded-[2rem] p-10 md:p-16 lg:p-20 relative overflow-hidden shadow-2xl border border-purple-500/20 group">
           {/* Background Video */}
