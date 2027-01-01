@@ -111,7 +111,7 @@ export const Footer = () => {
               <div className="space-y-3 text-sm">
                 <div>
                   <p className="text-gray-300">Full paper submission:</p>
-                  <p className="text-purple-400 font-semibold">December 31, 2026</p>
+                  <p className="text-purple-400 font-semibold">January 10, 2027 (hard deadline)</p>
                 </div>
                 <div>
                   <p className="text-gray-300">Acceptance notification:</p>

@@ -6,7 +6,7 @@ import Image from "next/image";
 import Link from "next/link";
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Bot, Cloud, ShieldCheck, Network, Calendar, MapPin } from "lucide-react";
+import { ArrowRight, Bot, Cloud, ShieldCheck, Network, Calendar, MapPin } from "lucide-react";
 
 export default function Home() {
   useScrollAnimation();
@@ -41,7 +41,17 @@ export default function Home() {
       `}</style>
 
       {/* Modern Hero Section */}
-      <div className="w-full max-w-7xl mt-24 mb-6 px-4 flex flex-col gap-8">
+      <div className="w-full max-w-7xl mt-32 mb-6 px-4 flex flex-col gap-8">
+        <Link
+          href="/papers#dates"
+          className="group flex flex-col items-center justify-center gap-2 rounded-2xl border border-purple-200 bg-purple-50 px-4 py-4 text-center text-sm text-purple-950 transition-colors hover:bg-purple-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-700 md:flex-row md:gap-4 md:text-base"
+        >
+          <strong>Paper submission deadline extended</strong>
+          <span>January 10, 2027 (hard deadline)</span>
+          <span className="inline-flex items-center gap-1 font-semibold text-purple-800 group-hover:underline">
+            View updated timeline <ArrowRight size={16} aria-hidden="true" />
+          </span>
+        </Link>
         {/* Main Title Box (Full Width Rectangle) */}
         <div className="w-full flex flex-col items-center justify-center text-center bg-gradient-to-br from-purple-900 via-purple-800 to-black rounded-[2rem] p-10 md:p-16 lg:p-20 relative overflow-hidden shadow-2xl border border-purple-500/20 group">
           {/* Background Video */}
@@ -292,7 +302,8 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full max-w-5xl mt-8">
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:border-purple-400/50 transition-colors text-left flex flex-col justify-center">
                 <h3 className="text-purple-300 font-semibold text-lg md:text-xl">Full Paper Submission</h3>
-                <p className="text-white text-2xl md:text-3xl font-bold mt-2">December 31, 2026</p>
+                <p className="text-white text-2xl md:text-3xl font-bold mt-2">January 10, 2027</p>
+                <p className="mt-2 font-semibold text-amber-200">Hard deadline</p>
               </div>
               <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/10 hover:border-purple-400/50 transition-colors text-left flex flex-col justify-center">
                 <h3 className="text-purple-300 font-semibold text-lg md:text-xl">Acceptance Notification</h3>

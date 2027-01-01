@@ -17,12 +17,12 @@ const springerResources = [
   },
   {
     title: "Download Springer LaTeX Template",
-    href: "https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/26361882/data/v8",
+    href: "https://drive.google.com/file/d/145BCv_wrO2ugNn53HwobPYExRRIvr0T6/view?usp=drive_link",
     icon: FileText,
   },
   {
     title: "Download Springer Word Template",
-    href: "https://cms-resources.apps.public.k8s.springernature.io/springer-cms/rest/v1/content/27841328/data/v1",
+    href: "https://drive.google.com/file/d/1-VUD2x22n5ZsX3TJaQgLpE-tEauDBw2h/view?usp=drive_link",
     icon: FileText,
   },
 ];
@@ -111,12 +111,12 @@ export default function PapersPage() {
           {/* Important Dates (Spans 5 cols) */}
           <div className="lg:col-span-5 p-10 rounded-[2.5rem] bg-gradient-to-br from-indigo-50 to-purple-50 border border-purple-100 shadow-xl relative overflow-hidden flex flex-col justify-between hover:shadow-2xl transition-shadow">
             <div className="relative z-10">
-              <h2 className="text-3xl font-bold text-gray-900 mb-8 flex items-center gap-4">
+              <h2 id="dates" tabIndex={-1} className="scroll-mt-32 text-3xl font-bold text-gray-900 mb-8 flex items-center gap-4">
                 <Calendar className="text-indigo-600" /> Important Dates
               </h2>
               <div className="space-y-6 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-indigo-300 before:via-purple-200 before:to-transparent">
                 {[
-                  { event: "Paper Submission", date: "Dec 31, 2026", active: true },
+                  { event: "Full Paper Submission (hard deadline)", date: "Jan 10, 2027", active: true },
                   { event: "Acceptance Notification", date: "Feb 04, 2027", active: false },
                   { event: "Registration Deadline", date: "Feb 10, 2027", active: false },
                   { event: "Camera-Ready Paper", date: "Feb 20, 2027", active: false },
